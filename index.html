@@ -1,45 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ainigmata: você acorda numa ilha à noite, e a voz na fita é a sua.">
+  <meta name="theme-color" content="#101820">
+  <title>Ainigmata</title>
+  <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-    
-    <div class="page">
-
-        <div class="main-box">
-
-            <div class="title-box">
-
-                <p class="title">
-                    AINIGMATA 
-                </p>
-
-                <p class="description-text">
-                    DIVE INTO THIS MYSTERY ADVENTURE
-                </p>
-
-            </div>
-            
-            <div class="play-button-box">
-
-                <button class="play-button">
-                    
-                    <p class="play-button-text" onclick="location.href='intro-airplane.html'">
-                        PLAY
-                    </p>
-
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
+  <canvas id="view"></canvas>
+  <div id="hud" hidden>
+    <p id="goal"></p><p id="clock"></p>
+    <i id="dot"></i><p id="hint"></p>
+    <button id="prompt" hidden></button>
+    <div id="ring" hidden></div>
+    <div id="stick" hidden><i></i></div>
+    <div id="tools"><button id="lamp" aria-label="Lanterna">Lanterna</button><button id="talk" hidden>Rádio</button></div>
+  </div>
+  <div id="fade"></div>
+  <div id="film" hidden><i></i><i></i><div id="acts"></div><button id="pass">Pular <b>Esc</b></button></div>
+  <main id="card"></main>
+  <p id="line" role="status"></p>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
