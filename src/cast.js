@@ -45,7 +45,7 @@ export async function loadCast() {
     },
     /** Pessoa. Olha para +z, pés na origem. */
     person({ coat = 0x5a4a38, pants = 0xffffff, skin = 0xffffff, long = false, pack = false, hair = 0xffffff } = {}) {
-      const r = skinned('person', { casaco: coat, calca: pants, rosto: skin, maos: skin, cabelo: long ? null : hair, cabelao: long ? hair : null, mochila: pack ? 0xffffff : null }), g = new THREE.Group(); g.add(r.o)
+      const r = skinned('person', { casaco: coat, calca: pants, rosto: long ? null : skin, rostoines: long ? skin : null, maos: skin, cabelo: long ? null : hair, cabelao: long ? hair : null, mochila: pack ? 0xffffff : null }), g = new THREE.Group(); g.add(r.o)
       const hips = r.bones.hips.b, y0 = hips.position.y
       return Object.assign(g, {
         set: r.set, bones: r.bones,

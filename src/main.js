@@ -310,7 +310,7 @@ function tick(real) { // máquina lenta: baixa a resolução em vez de engasgar.
     if (f < 40 && ratio > .5 && slow++ < 6) { ratio = Math.max(.5, ratio * Math.max(.62, Math.sqrt(f / 58))); resize() } else if (soft > 1 && ratio > .8) { soft = 0; ratio = Math.max(.8, ratio * .88); resize() } if (stats) stats.fps = f; frames = spent = 0 }
 }
 /** O mínimo para começar a jogar; some quando a pessoa já olhou e andou. */
-function hint() { const h = $('hint'), free = !touch && !document.pointerLockElement && looked < 260, text = busy || touch ? '' : free ? 'Clique e mova o mouse para olhar' : walked < 2 ? 'W A S D para andar' : ''; if (h.textContent !== text) h.textContent = text }
+function hint() { const h = $('hint'), free = !touch && !document.pointerLockElement && looked < 260, text = busy ? '' : touch ? looked < 120 ? 'Deslize do lado direito para olhar' : walked < 2 ? 'Deslize do lado esquerdo para andar' : '' : free ? 'Clique e mova o mouse para olhar' : walked < 2 ? 'W A S D para andar' : ''; if (h.textContent !== text) h.textContent = text }
 /** Compila e manda para a placa tudo o que vai aparecer, atrás da tela de abertura. Sem isso, o primeiro quadro na praia trava. */
 async function warm() {
   const seen = new Set(), load = s => s.traverse(o => { for (const m of [].concat(o.material ?? [])) if (!seen.has(m)) { seen.add(m); for (const v of [...Object.values(m), ...Object.values(m.uniforms ?? {}).map(u => u?.value)]) if (v?.isTexture && v.image && !v.isRenderTargetTexture && !seen.has(v)) { seen.add(v); renderer.initTexture(v) } } })
